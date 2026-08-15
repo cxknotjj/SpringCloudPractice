@@ -3,8 +3,9 @@ package com.hmall.cart.service.impl;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.hmall.api.client.ItemClient;
+import com.hmall.api.dto.ItemDTO;
 import com.hmall.cart.domain.dto.CartFormDTO;
-import com.hmall.cart.domain.dto.ItemDTO;
 import com.hmall.cart.domain.po.Cart;
 import com.hmall.cart.domain.vo.CartVO;
 import com.hmall.cart.mapper.CartMapper;
@@ -15,16 +16,9 @@ import com.hmall.common.utils.CollUtils;
 import com.hmall.common.utils.UserContext;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -40,9 +34,9 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements ICartService {
 
-    private final RestTemplate restTemplate;
     // todo 少一个业务 商品
 //    private final IItemService itemService;
+    private final ItemClient itemClient;
 
     @Override
     public void addItem2Cart(CartFormDTO cartFormDTO) {
@@ -91,17 +85,17 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
         Set<Long> itemIds = vos.stream().map(CartVO::getItemId).collect(Collectors.toSet());
         // 2.查询商品
         // 使用restTemplate远程调用商品微服务获取商品信息
-        ResponseEntity<List<ItemDTO>> responseEntity = restTemplate.exchange(
-                "http://localhost:8081/items?ids={ids}",//请求路径
-                HttpMethod.GET,//请求方式
-                null,//请求参数实体
-                new ParameterizedTypeReference<List<ItemDTO>>() {},//返回值类型
-                Map.of("ids",CollUtils.join(itemIds, ","))//请求参数
-        );
-        List<ItemDTO> items = null;
-        if (responseEntity.getStatusCode().is2xxSuccessful()) {
-            items = responseEntity.getBody();
-        }
+//        ResponseEntity<List<ItemDTO>> responseEntity = restTemplate.exchange(
+//                "http://item-service/items?ids={ids}",//请求路径
+//                HttpMethod.GET,//请求方式
+//                null,//请求参数实体
+//                new ParameterizedTypeReference<List<ItemDTO>>() {},//返回值类型
+//                Map.of("ids",CollUtils.join(itemIds, ","))//请求参数
+//        );
+        List<ItemDTO> items = itemClient.queryItemByIds(new ArrayList<>(itemIds));
+//        if (responseEntity.getStatusCode().is2xxSuccessful()) {
+//            items = responseEntity.getBody();
+//        }
 
         if (CollUtils.isEmpty(items)) {
             return;

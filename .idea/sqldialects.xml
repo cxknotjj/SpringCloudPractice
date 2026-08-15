@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/../../../../BaiduNetdiskDownload/05阶段：微服务/01-微服务/day01-服务治理-远程治理/资料/nacos/day01_nacos.sql" dialect="MySQL" />
     <file url="file://$PROJECT_DIR$/../../../../BaiduNetdiskDownload/05阶段：微服务/01-微服务/day01-服务治理-远程治理/资料/初始化sql/day01_hm-cart.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/../../../../BaiduNetdiskDownload/05阶段：微服务/01-微服务/day01-服务治理-远程治理/资料/初始化sql/day01_hm-pay.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/../../../../BaiduNetdiskDownload/05阶段：微服务/01-微服务/day01-服务治理-远程治理/资料/初始化sql/day01_hm-trade.sql" dialect="MySQL" />
+    <file url="file://$PROJECT_DIR$/../../../../BaiduNetdiskDownload/05阶段：微服务/01-微服务/day01-服务治理-远程治理/资料/初始化sql/day01_hm-user.sql" dialect="MySQL" />
     <file url="file://$PROJECT_DIR$/../../../../BaiduNetdiskDownload/05阶段：微服务/01-微服务/day01-服务治理-远程治理/资料/初始化sql/hm-item.sql" dialect="MySQL" />
   </component>
 </project>
