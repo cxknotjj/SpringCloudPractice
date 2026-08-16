@@ -14,6 +14,6 @@ public interface TradeClient {
      * 标记订单已支付
      * @param orderId 订单id
      */
-    @PutMapping("/{orderId}")
+    @PutMapping("/orders/{orderId}")
     void markOrderPaySuccess(@PathVariable("orderId") Long orderId);
 }
