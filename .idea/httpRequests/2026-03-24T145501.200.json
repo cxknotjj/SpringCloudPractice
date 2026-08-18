@@ -1,0 +1,12 @@
+{
+  "id": 103,
+  "userId": 3,
+  "name": "骆驼（CAMEL）休闲运动鞋女",
+  "price": 43900,
+  "num": 1,
+  "user": {
+    "id": 3,
+    "userName": "华沉鱼",
+    "address": "湖北省十堰市"
+  }
+}

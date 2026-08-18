@@ -1,0 +1,31 @@
+server:
+  port: 10100
+spring:
+  datasource:
+    username: root
+    password: 123
+    url: jdbc:mysql://192.168.101.200:3306/spring-cloud-user?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  #给当前应用程序起一个名称
+  application:
+    name: spring-cloud-user
+  cloud:
+    nacos:
+      #配置Nacos做为注册中心
+      discovery:
+        server-addr: 192.168.101.200:8848
+        cluster-name: BJ
+        namespace: 4212666e-d779-4f11-9b54-535b1388e597
+      config:
+        server-addr: 192.168.101.200:8848
+    sentinel:
+      transport:
+        dashboard: localhost:8080  # 配置sentinel控制台地址
+  config:
+    import:
+      - nacos:spring-cloud-user.yml
+      - nacos:haha-hehe-heihei.yml
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml

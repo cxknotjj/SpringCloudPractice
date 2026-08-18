@@ -1,0 +1,35 @@
+server:
+  port: 80
+spring:
+  application:
+    name: spring-cloud-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.101.200:8848
+    gateway:
+      routes:
+        # 给当前路由指定一个唯一的标识
+        - id: spring-cloud-order
+          # 目标服务地址
+          uri: http://localhost:10200
+          # 配置断言，即路由的匹配规则
+          predicates:
+            - Path=/api/order/**
+        - id: spring-cloud-user
+          # 将请求转发到指定服务器
+#          uri: http://localhost:10100
+          # 配置负载均衡，使用的协议是lb协议，服务器主机配置在注册中心注册的服务名
+          uri: lb://spring-cloud-user
+          predicates:
+            - Path=/api/user/**
+            - Method=GET,POST
+            - Before=2027-01-20T17:42:47.789-07:00[Asia/Shanghai]
+            - Query=age,18
+            - Cookie=school,sgg
+          # 路由过滤器
+#          filters:
+#            - AddRequestHeader=hobby, rap
+      default-filters:
+        # 默认过滤器
+        - AddRequestHeader=hobby, game

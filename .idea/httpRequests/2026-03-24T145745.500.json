@@ -1,0 +1,6 @@
+{
+  "timestamp": "2026-03-24T06:57:45.276+00:00",
+  "status": 500,
+  "error": "Internal Server Error",
+  "path": "/api/order/findOrderByOrderId/103"
+}

@@ -1,0 +1,46 @@
+server:
+  port: 10200
+spring:
+  datasource:
+    username: root
+    password: 123
+    url: jdbc:mysql://192.168.101.200:3306/spring-cloud-order?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  application:
+    name: spring-cloud-order
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 192.168.101.200:8848
+        cluster-name: BJ
+        namespace: 4212666e-d779-4f11-9b54-535b1388e597
+    loadbalancer:
+      #集成nacos的负载均衡方法
+      nacos:
+        enabled: true
+    openfeign:
+      client:
+        config:
+          # 当前微服务远程调用所有微服务时都该配置都生效
+          #default:
+          # 只要远程调用user微服务的时候才生效
+          spring-cloud-user:
+            # 配置连接超时的时间，单位是毫秒
+            connect-timeout: 2000
+            # 配置查询超时的时间，单位是毫秒
+            read-timeout: 3000
+            # 配置重试器
+            retryer: com.atguigu.springcloud.order.retryer.FeignClientRetryer
+
+
+
+mybatis:
+  mapper-locations: classpath:/mapper/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    #开启驼峰命名自动映射功能
+    map-underscore-to-camel-case: true
+#开启openFeign远程调用的服务降级
+feign:
+  sentinel:
+    enabled: true
